@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Dynamic Brain: An Interactive Report</title>
+    <meta name="description" content="An accessible, responsive, and performant interactive explainer on neuroplasticity with charts and micro‑interactions." />
+
+    <!-- Open Graph (social preview) -->
+    <meta property="og:title" content="The Dynamic Brain: An Interactive Report" />
+    <meta property="og:description" content="Explore neuroplasticity with interactive diagrams, tabs, and a11y‑friendly UI." />
+    <meta property="og:type" content="website" />
+
+    <!-- Tailwind via CDN (JIT) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Tailwind config for on‑the‑fly theming (optional)
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans", ""],
+            },
+            colors: {
+              brand: {
+                50: "#eef6ff",
+                600: "#2563eb",
+                700: "#1d4ed8",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Base styles (no @apply so it works without a build step) -->
+    <style>
+      :root { color-scheme: light dark; }
+      html { scroll-padding-top: 5rem; }
+      body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+      }
+      /* Print: white background, remove shadows */
+      @media print {
+        .shadow, .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+        .no-print { display: none !important; }
+        body { background: #fff; color: #000; }
+      }
+    </style>
+  </head>
+  <body class="antialiased bg-slate-50 text-slate-800">
+    <!-- Skip link for keyboard users -->
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:text-slate-900 focus:px-3 focus:py-2 focus:rounded-md focus:ring">Skip to content</a>
+
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+      <nav aria-label="Primary" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white font-bold">DB</span>
+            <h1 class="text-lg font-bold text-brand-700">The Dynamic Brain</h1>
+          </div>
+
+          <button id="nav-toggle" class="sm:hidden inline-flex items-center gap-2 rounded-md px-3 py-2 text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-100" aria-expanded="false" aria-controls="nav-items">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span>Menu</span>
+          </button>
+
+          <div id="nav-items" class="hidden sm:block">
+            <ul class="flex gap-1">
+              <li><a class="px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-200 hover:text-slate-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700" href="#welcome" data-nav="welcome">Welcome</a></li>
+              <li><a class="px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-200 hover:text-slate-900" href="#mechanisms" data-nav="mechanisms">How It Works</a></li>
+              <li><a class="px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-200 hover:text-slate-900" href="#evidence" data-nav="evidence">In Action</a></li>
+              <li><a class="px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-200 hover:text-slate-900" href="#factors" data-nav="factors">Key Factors</a></li>
+            </ul>
+          </div>
+        </div>
+        <div id="nav-items-mobile" class="sm:hidden hidden pb-3">
+          <ul class="flex flex-col gap-1">
+            <li><a class="block px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-100" href="#welcome" data-nav="welcome">Welcome</a></li>
+            <li><a class="block px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-100" href="#mechanisms" data-nav="mechanisms">How It Works</a></li>
+            <li><a class="block px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-100" href="#evidence" data-nav="evidence">In Action</a></li>
+            <li><a class="block px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-100" href="#factors" data-nav="factors">Key Factors</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="">
+      <!-- Welcome -->
+      <section id="welcome" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">An Exploration of Neuroplasticity</h2>
+          <p class="mt-6 text-lg leading-8 text-slate-600 max-w-3xl mx-auto">This report explores neuroplasticity: the brain's remarkable, lifelong ability to change and reorganize itself. The adult brain is not fixed. Research shows it adapts through multiple mechanisms with practical consequences for learning, recovery, and mental health.</p>
+        </div>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-200"><h3 class="text-lg font-semibold text-brand-700">What is it?</h3><p class="mt-2 text-slate-600">Neuroplasticity is the ability of neural networks in the brain to change through growth and reorganization.</p></article>
+          <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-200"><h3 class="text-lg font-semibold text-brand-700">Why it matters</h3><p class="mt-2 text-slate-600">It enables learning, skill acquisition, and recovery from injury by reshaping neural pathways.</p></article>
+          <article class="bg-white p-6 rounded-lg shadow-sm ring-1 ring-slate-200"><h3 class="text-lg font-semibold text-brand-700">Always good?</h3><p class="mt-2 text-slate-600">Not always—maladaptive plasticity underlies bad habits, chronic pain, and some anxiety patterns.</p></article>
+        </div>
+      </section>
+
+      <!-- Mechanisms -->
+      <section id="mechanisms" class="bg-slate-100/60">
+        <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+          <header class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-slate-900">How It Works: The Mechanisms</h2>
+            <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Plasticity operates from single synapses to whole networks. Explore the big three below.</p>
+          </header>
+
+          <div role="tablist" aria-label="Plasticity mechanisms" class="flex border-b border-slate-300 overflow-x-auto no-scrollbar">
+            <button role="tab" id="tabbtn-synaptic" aria-selected="true" aria-controls="panel-synaptic" class="px-4 py-3 font-medium text-lg border-b-2 border-brand-600 text-brand-600">Synaptic Plasticity</button>
+            <button role="tab" id="tabbtn-pruning" aria-selected="false" aria-controls="panel-pruning" class="px-4 py-3 font-medium text-lg text-slate-500 hover:text-slate-700 border-b-2 border-transparent">Synaptic Pruning</button>
+            <button role="tab" id="tabbtn-neurogenesis" aria-selected="false" aria-controls="panel-neurogenesis" class="px-4 py-3 font-medium text-lg text-slate-500 hover:text-slate-700 border-b-2 border-transparent">Neurogenesis</button>
+          </div>
+
+          <section id="panel-synaptic" role="tabpanel" tabindex="0" aria-labelledby="tabbtn-synaptic" class="mt-6 bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-xl font-semibold text-slate-800">Synaptic Plasticity: The Core of Learning</h3>
+            <p class="mt-2 text-slate-600">Changes in <em>strength</em> of synapses—often summarized as “neurons that fire together, wire together.”</p>
+            <ul class="mt-4 space-y-2 list-disc list-inside text-slate-700">
+              <li><strong>LTP:</strong> Long‑lasting strengthening when neurons co‑activate—canonical substrate of learning/memory.</li>
+              <li><strong>LTD:</strong> Long‑lasting weakening when activity is uncorrelated—helps prune inefficient pathways.</li>
+            </ul>
+
+            <!-- Simple neuron diagram -->
+            <div class="mt-6 p-6 bg-slate-50 rounded-lg border border-slate-200 flex flex-col md:flex-row items-center gap-6">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-brand-600 text-white font-bold grid place-items-center shadow">Neuron A</div>
+                <div id="synapse-link" class="h-2 w-24 md:w-32 rounded bg-slate-300 transition-transform"></div>
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-indigo-600 text-white font-bold grid place-items-center shadow">Neuron B</div>
+              </div>
+              <div class="md:ml-4">
+                <p class="font-semibold">Co‑fire to strengthen the connection.</p>
+                <p id="synapse-status" class="text-sm text-slate-500">Current state: Weak connection</p>
+                <button id="fire-neurons-btn" class="mt-2 inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 focus:outline-none focus-visible:ring focus-visible:ring-brand-600/40">Fire Together</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="panel-pruning" role="tabpanel" tabindex="0" aria-labelledby="tabbtn-pruning" hidden class="mt-6 bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-xl font-semibold text-slate-800">Synaptic Pruning: Cleaning the Wires</h3>
+            <p class="mt-2 text-slate-600">The brain overproduces connections in youth; unused ones are trimmed to improve efficiency—like pruning a rose bush so nutrients support healthy branches.</p>
+          </section>
+
+          <section id="panel-neurogenesis" role="tabpanel" tabindex="0" aria-labelledby="tabbtn-neurogenesis" hidden class="mt-6 bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-xl font-semibold text-slate-800">Neurogenesis: Creating New Neurons</h3>
+            <p class="mt-2 text-slate-600">New neurons arise in select adult regions (notably the hippocampus). Most large‑scale changes still come from re‑wiring existing networks.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- Evidence -->
+      <section id="evidence" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+        <header class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-slate-900">In Action: Real‑World Evidence</h2>
+          <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">These mechanisms show up in everyday learning and in clinical recovery. A snapshot below.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div class="flex flex-col gap-8">
+            <article>
+              <h3 class="text-2xl font-semibold text-slate-800">1. Learning, Memory, and Skills</h3>
+              <p class="mt-2 text-slate-600">Practice strengthens relevant circuits—language study, musical training, sport drills.</p>
+              <div class="mt-4 bg-white p-6 rounded-lg shadow-sm border-l-4 border-brand-600">
+                <h4 class="font-semibold text-lg">Case Study: London Taxi Drivers</h4>
+                <p class="mt-1 text-slate-600">Maguire et al. (2000) reported enlarged posterior hippocampi in drivers who master “The Knowledge.” A structural sign of experience‑dependent plasticity.</p>
+              </div>
+            </article>
+            <article>
+              <h3 class="text-2xl font-semibold text-slate-800">2. Recovery from Brain Injury</h3>
+              <p class="mt-2 text-slate-600">Functions can re‑map to adjacent areas after insult; rehab harnesses this.</p>
+              <div class="mt-4 bg-white p-6 rounded-lg shadow-sm border-l-4 border-indigo-600">
+                <h4 class="font-semibold text-lg">Example: Constraint‑Induced Movement Therapy</h4>
+                <p class="mt-1 text-slate-600">Restraining the stronger limb compels use of the weaker one, driving cortical reorganization and improved function post‑stroke.</p>
+              </div>
+            </article>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold text-center text-slate-800 mb-4">Domains of Plasticity Research</h3>
+            <p class="text-center text-slate-600 mb-6">A rough distribution across fields.</p>
+            <div class="relative mx-auto h-[320px] md:h-[360px] w-full max-w-[520px]">
+              <canvas id="applicationsChart" aria-label="Doughnut chart of plasticity research domains" role="img"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Factors -->
+      <section id="factors" class="bg-slate-100/60">
+        <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+          <header class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-slate-900">What Influences Plasticity?</h2>
+            <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Lifestyle, environment, and mindset shape how readily circuits adapt. Toggle items to learn more.</p>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3 class="text-2xl font-semibold text-green-700 text-center mb-4">Boosters</h3>
+              <ul class="space-y-4">
+                <li class="bg-white p-4 rounded-lg shadow-sm ring-1 ring-slate-200">
+                  <button class="flex w-full items-center justify-between text-left" aria-expanded="false">
+                    <span class="font-semibold text-lg">Learning & Novelty</span>
+                    <svg class="h-5 w-5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"/></svg>
+                  </button>
+                  <p class="mt-2 hidden text-slate-600">Challenging activities (instruments, languages, complex tasks) drive synaptic change.</p>
+                </li>
+                <li class="bg-white p-4 rounded-lg shadow-sm ring-1 ring-slate-200">
+                  <button class="flex w-full items-center justify-between text-left" aria-expanded="false">
+                    <span class="font-semibold text-lg">Physical Exercise</span>
+                    <svg class="h-5 w-5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"/></svg>
+                  </button>
+                  <p class="mt-2 hidden text-slate-600">Aerobic work boosts BDNF and vascular support—good soil for new connections.</p>
+                </li>
+                <li class="bg-white p-4 rounded-lg shadow-sm ring-1 ring-slate-200">
+                  <button class="flex w-full items-center justify-between text-left" aria-expanded="false">
+                    <span class="font-semibold text-lg">Quality Sleep</span>
+                    <svg class="h-5 w-5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"/></svg>
+                  </button>
+                  <p class="mt-2 hidden text-slate-600">Consolidation strengthens salient connections and clears noise; deprivation impairs LTP.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-semibold text-red-700 text-center mb-4">Inhibitors</h3>
+              <ul class="space-y-4">
+                <li class="bg-white p-4 rounded-lg shadow-sm ring-1 ring-slate-200">
+                  <button class="flex w-full items-center justify-between text-left" aria-expanded="false">
+                    <span class="font-semibold text-lg">Chronic Stress</span>
+                    <svg class="h-5 w-5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"/></svg>
+                  </button>
+                  <p class="mt-2 hidden text-slate-600">Cortisol can damage hippocampal circuits and suppress neurogenesis.</p>
+                </li>
+                <li class="bg-white p-4 rounded-lg shadow-sm ring-1 ring-slate-200">
+                  <button class="flex w-full items-center justify-between text-left" aria-expanded="false">
+                    <span class="font-semibold text-lg">Age</span>
+                    <svg class="h-5 w-5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"/></svg>
+                  </button>
+                  <p class="mt-2 hidden text-slate-600">Plasticity declines but persists; boosters counteract some loss of malleability.</p>
+                </li>
+                <li class="bg-white p-4 rounded-lg shadow-sm ring-1 ring-slate-200">
+                  <button class="flex w-full items-center justify-between text-left" aria-expanded="false">
+                    <span class="font-semibold text-lg">Sleep Deprivation</span>
+                    <svg class="h-5 w-5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"/></svg>
+                  </button>
+                  <p class="mt-2 hidden text-slate-600">Impedes memory consolidation and synaptic scaling—learning suffers.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-16 bg-slate-800 text-slate-300">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 text-center">
+        <p>Interactive report on neuroplasticity for educational use.</p>
+        <p class="text-sm text-slate-400 mt-1">© <span id="year"></span> — Intro to Psychology</p>
+      </div>
+    </footer>
+
+    <!-- JS (defer) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+      window.addEventListener('load', () => {
+      // Nav mobile toggle
+      const navToggle = document.getElementById('nav-toggle');
+      const navMobile = document.getElementById('nav-items-mobile');
+      const navDesktop = document.getElementById('nav-items');
+      navToggle?.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
+        navMobile.classList.toggle('hidden');
+      });
+
+      // Active link highlighting via IntersectionObserver
+      const links = document.querySelectorAll('[data-nav]');
+      const sections = Array.from(document.querySelectorAll('section[id]'));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((a) => {
+              if (a.getAttribute('data-nav') === id) {
+                a.setAttribute('aria-current', 'page');
+                a.classList.add('bg-brand-50','text-brand-700');
+              } else {
+                a.removeAttribute('aria-current');
+                a.classList.remove('bg-brand-50','text-brand-700');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.4 });
+      sections.forEach((s) => io.observe(s));
+
+      // Smooth scroll (native via CSS, but prevent default for older browsers)
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const href = a.getAttribute('href');
+          if (!href) return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Collapse mobile nav after click
+            if (!navMobile.classList.contains('hidden')) {
+              navToggle.click();
+            }
+          }
+        });
+      });
+
+      // Tabs (accessible)
+      const tabButtons = [
+        document.getElementById('tabbtn-synaptic'),
+        document.getElementById('tabbtn-pruning'),
+        document.getElementById('tabbtn-neurogenesis'),
+      ];
+      const tabPanels = [
+        document.getElementById('panel-synaptic'),
+        document.getElementById('panel-pruning'),
+        document.getElementById('panel-neurogenesis'),
+      ];
+      function setActiveTab(index) {
+        tabButtons.forEach((btn, i) => {
+          const selected = i === index;
+          btn.setAttribute('aria-selected', String(selected));
+          btn.classList.toggle('border-brand-600', selected);
+          btn.classList.toggle('text-brand-600', selected);
+          btn.classList.toggle('text-slate-500', !selected);
+          btn.classList.toggle('border-transparent', !selected);
+          tabPanels[i].hidden = !selected;
+        });
+        tabPanels[index].focus();
+      }
+      tabButtons.forEach((btn, i) => {
+        btn?.addEventListener('click', () => setActiveTab(i));
+        btn?.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') setActiveTab((i + 1) % tabButtons.length);
+          if (e.key === 'ArrowLeft') setActiveTab((i - 1 + tabButtons.length) % tabButtons.length);
+        });
+      });
+
+      // Factor accordions (buttons with aria‑expanded)
+      document.querySelectorAll('#factors li > button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          const p = btn.parentElement?.querySelector('p');
+          const icon = btn.querySelector('svg');
+          if (p) { p.classList.toggle('hidden'); }
+          if (icon) { icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)'; }
+        });
+      });
+
+      // Synapse demo
+      const fireButton = document.getElementById('fire-neurons-btn');
+      const synapseLink = document.getElementById('synapse-link');
+      const synapseStatus = document.getElementById('synapse-status');
+      let strong = false;
+      fireButton?.addEventListener('click', () => {
+        strong = !strong;
+        if (strong) {
+          synapseLink.style.transform = 'scaleY(1.8)';
+          synapseLink.classList.remove('bg-slate-300');
+          synapseLink.classList.add('bg-green-500');
+          synapseStatus.textContent = 'Current state: Strong connection (LTP)';
+          fireButton.textContent = 'Reset Connection';
+        } else {
+          synapseLink.style.transform = 'scaleY(1)';
+          synapseLink.classList.remove('bg-green-500');
+          synapseLink.classList.add('bg-slate-300');
+          synapseStatus.textContent = 'Current state: Weak connection';
+          fireButton.textContent = 'Fire Together';
+        }
+      });
+
+      // Lazy‑init Chart.js when visible (perf)
+      const chartEl = document.getElementById('applicationsChart');
+      let chartInited = false;
+      const initChart = () => {
+        if (!window.Chart || !chartEl) return;
+        const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const ctx = chartEl.getContext('2d');
+        new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Learning & Memory', 'Recovery from Injury', 'Child Development', 'Habit Formation'],
+            datasets: [{
+              label: 'Areas of Research',
+              data: [40, 30, 20, 10],
+              backgroundColor: [
+                'rgba(59, 130, 246, 0.75)',
+                'rgba(99, 102, 241, 0.75)',
+                'rgba(16, 185, 129, 0.75)',
+                'rgba(244, 63, 94, 0.75)'
+              ],
+              borderColor: '#f8fafc',
+              borderWidth: 2,
+              hoverOffset: prefersReduce ? 0 : 6,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: '#0f172a', font: { family: 'Inter' } },
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.label}: ${ctx.parsed}%`,
+                },
+              },
+            },
+            animation: prefersReduce ? false : undefined,
+          },
+        });
+      };
+      const chartObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { initChart();
+            if (chartInited) obs.disconnect(); }
+        });
+      }, { rootMargin: '200px' });
+      chartObserver.observe(chartEl);
+
+      // If already in view on load (small screens), init immediately
+      if (chartEl.getBoundingClientRect().top < window.innerHeight) {
+        initChart();
+      }
+
+      // Year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+          });
+    </script>
+  </body>
+</html>
